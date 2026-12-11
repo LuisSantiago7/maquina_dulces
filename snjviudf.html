@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Máquina expendedora</title>
+</head>
+<body>
+    <h1>Máquina expendedora de dulces</h1>
+    <ul>
+        <?php foreach ($dulces as $dulce): ?>
+            <li>
+                <?= htmlspecialchars($dulce['nombre_dulce']) ?> - $<?= $dulce['precio'] ?>
+                <?php if ($dulce['existencia'] > 0): ?>
+                    <a href="pagar.php?id=<?= $dulce['id'] ?>">Elegir</a>
+                <?php else: ?>
+                    (Agotado)
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</body>
+</html>
